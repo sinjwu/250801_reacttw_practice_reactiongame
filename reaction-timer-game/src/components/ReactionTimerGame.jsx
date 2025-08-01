@@ -7,14 +7,14 @@ const ReactionTimerGame = () => {
   const [result, setResult] = useState(null);
   const handleStart = () => {
     setStartTime(Date.now());
-    setResult(nulll);
+    setResult(null);
     setIsRunning(true);
     setTimeoutReached(false);
   };
   const handleStop = () => {
     if (!isRunning || startTime === null) return;
     const now = Date.now();
-    const elapsed = (now = startTime) / 1000;
+    const elapsed = (now - startTime) / 1000;
     const diff = Math.abs(elapsed - 10);
     setResult(diff);
     setIsRunning(false);
